@@ -279,7 +279,7 @@ FN agtime_iso
 FN agtime_days
     PROLOGUE
     mov rbx, rdi
-    call tz_offset
+    call agtime_offset
     add rax, rbx
     jns 1f
     xor eax, eax

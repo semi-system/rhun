@@ -117,6 +117,7 @@ with tempfile.TemporaryDirectory(prefix='rhun-windows-', dir=OUT) as temporary:
     check('windows-nonblock', lambda: subprocess.run(
         [sys.executable, str(ROOT / 'tests/windows-nonblock.py'),
          *(['--wine', args.wine] if args.wine else [])], check=True))
+    check('agtime', lambda: golden('agtime', 'agtime_test'))
     check('doc-language', lambda: golden('doc-language', 'doc_language_test'))
     check('doc-language-choice', lambda: golden('doc-language-choice', 'doc_language_choice_test'))
     if not args.wine:

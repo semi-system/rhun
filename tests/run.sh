@@ -16,6 +16,7 @@ check() { # name cmd...
 check keymap-names-us-ru build/xkb_test tests/data/keymap-names-us-ru.txt
 check keymap-gnome-us build/xkb_test tests/data/keymap-gnome-us.txt
 check keymap-pl-intl build/xkb_test tests/data/keymap-pl-intl.txt
+check agtime build/agtime_test
 check doc build/doc_test
 check doc-language build/doc_language_test
 check doc-language-choice build/doc_language_choice_test
