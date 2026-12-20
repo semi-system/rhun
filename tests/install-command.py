@@ -6,7 +6,7 @@ import re
 
 ROOT = Path(__file__).resolve().parent.parent
 COMMAND = r'powershell -NoProfile -ExecutionPolicy Bypass -Command "[^"\n]*install\.ps1[^"\n]*"'
-EXPECTED = {'README.md': 1, 'docs/guide.md': 1, 'site/index.html': 2, 'site/docs/getting-started.html': 1}
+EXPECTED = {'README.md': 1, 'docs/guide.md': 1}
 
 shown = {}
 for name, count in EXPECTED.items():

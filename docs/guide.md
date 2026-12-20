@@ -1230,8 +1230,8 @@ opencode = false
 On Linux and macOS:
 
 ```sh
-curl -fsSL https://github.com/vshvedov/rhun/releases/latest/download/install.sh | sh
-wget -qO- https://github.com/vshvedov/rhun/releases/latest/download/install.sh | sh   # without curl
+curl -fsSL https://github.com/semi-system/rhun/releases/latest/download/install.sh | sh
+wget -qO- https://github.com/semi-system/rhun/releases/latest/download/install.sh | sh   # without curl
 ```
 
 The installer needs no root. It checks the download against the release's SHA-256 checksums, and on macOS also that the app is signed by rhun's developer.
@@ -1270,7 +1270,7 @@ Updates refresh file handler registration without asking about or changing defau
 `--configure-files --make-default` command enables defaults without reinstalling:
 
 ```sh
-curl -fsSL https://github.com/vshvedov/rhun/releases/latest/download/install.sh | sh -s -- --configure-files --make-default
+curl -fsSL https://github.com/semi-system/rhun/releases/latest/download/install.sh | sh -s -- --configure-files --make-default
 ```
 
 Use `--prefix` or `--app-dir` too if rhun is installed somewhere else. This configures the metadata
@@ -1317,25 +1317,17 @@ tools/package-mac.sh   # build/rhun-VERSION-macos-arm64.zip and .dmg
 
 ### Windows
 
-The Windows build targets Windows 10 version 1809 or later and Windows 11, on x64. Native ARM64 is not included. Releases are signed once SignPath Foundation accepts rhun (see the [code signing policy](https://rhun.app/code-signing/)); until then Windows may display an unknown-publisher warning for the unsigned download.
+The Windows build targets Windows 10 version 1809 or later and Windows 11, on x64. Native ARM64 is not included. Releases are not signed, so Windows may display an unknown-publisher warning for the unsigned download.
 
-Download `rhun-VERSION-windows-x86_64.zip` from [Releases](https://github.com/vshvedov/rhun/releases/latest), extract it, and open `rhun.exe`. Keep `rhun.com` beside it for terminal use. For a Start menu shortcut and a terminal command, paste this into PowerShell:
+Download `rhun-VERSION-windows-x86_64.zip` from [Releases](https://github.com/semi-system/rhun/releases/latest), extract it, and open `rhun.exe`. Keep `rhun.com` beside it for terminal use. For a Start menu shortcut and a terminal command, paste this into PowerShell:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -Command "[Net.ServicePointManager]::SecurityProtocol = 'Tls12'; & ([scriptblock]::Create((New-Object Net.WebClient).DownloadString('https://github.com/vshvedov/rhun/releases/latest/download/install.ps1')))"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "[Net.ServicePointManager]::SecurityProtocol = 'Tls12'; & ([scriptblock]::Create((New-Object Net.WebClient).DownloadString('https://github.com/semi-system/rhun/releases/latest/download/install.ps1')))"
 ```
 
 The installer verifies SHA-256, installs under `%LOCALAPPDATA%\Programs\rhun`, adds a Start menu shortcut and updates your user PATH. Open a new terminal after installation. Options are `-Version X`, `-InstallDir DIR`, `-NoModifyPath`, `-NoShortcut`, `-NoUrlScheme` (no `rhun://file/` links), and `-Uninstall`. It refuses to replace a running editor or a directory containing unrelated files. Use the status bar to download an update and restart into it, or close rhun and rerun the installer. Automatic checks are enabled for release builds, with installation and restart initiated by you. Uninstalling keeps settings and sessions.
 
 The script is also included in the ZIP. To install from a downloaded script, run `powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1`. No administrator access or package manager is needed.
-
-From 0.19.0 rhun is also in winget, as `rhun.rhun`:
-
-```powershell
-winget install rhun.rhun
-```
-
-winget puts rhun's folder on your user PATH, so `rhun` works in a new terminal, but it adds no Start menu shortcut, file associations or `rhun://` links. Update it with `winget upgrade rhun.rhun` after closing rhun: a rhun that winget installed still checks for new versions and shows **Update to X**, but leaves replacing itself to winget, which would otherwise lose track of the version. `winget uninstall rhun.rhun` removes it.
 
 Installation registers text, source, configuration and supported image extensions in Open With and
 Default Apps for the current user. It prints a command you can run manually to open Windows Settings
@@ -1376,10 +1368,6 @@ Outputs are in `build/windows`, separate from Mac and Linux builds. On Windows u
 
 The workflow needs five repository secrets: `MACOS_CERT_P12` and `MACOS_CERT_PASSWORD` (the Developer ID Application certificate with its key, exported as .p12, base64), and `APPLE_API_KEY_P8`, `APPLE_API_KEY_ID` and `APPLE_API_ISSUER_ID` (an App Store Connect API key for notarization, the .p8 in base64). Every Mac release is notarized by Apple and includes a ZIP and disk image with stapled tickets. The packaged downloads must pass signature, ticket and Gatekeeper checks before upload. Missing credentials, rejected notarization or failed verification stop publication.
 
-### Website
-
-`site/` is the website, published on GitHub Pages by `.github/workflows/pages.yml` on every push to main that changes it (Settings → Pages → Source: GitHub Actions). `site/build.sh OUT` builds it: the page with the latest release's version filled in, the brand font, icon and social card from `assets/`, and this guide as `guide.md` and `llms-full.txt`. `site/shots/take.sh` retakes the screenshots on Linux: it builds rhun in a Debian container and runs the scripts in `site/shots/scripts/` headless, on a clone of main and the demo project in `site/shots/demo/`, then writes `site/img/*.webp` (it needs Docker and `cwebp`).
-
 `tests/update.sh` runs rhun's updater against a fake release folder, and `tests/install.sh` the installer; `RHUN_RELEASES_URL` points both at another place for the releases.
 
 ## Run
@@ -1409,7 +1397,8 @@ sensitivity** applies instead (`fast_scroll_sensitivity = 4.0`).
 Shift turns the wheel sideways in the editor and in images, on Linux and Windows as macOS does by
 itself. The terminal keeps Shift's wheel for its scrollback.
 
-Settings includes links to [rhun.app](https://rhun.app), [hi@rhun.app](mailto:hi@rhun.app), and [GitHub issues](https://github.com/vshvedov/rhun/issues) for feedback and bug reports in a single row. The email link follows the website and opens the default email app. All three are also available from the command palette.
+Settings links to [GitHub issues](https://github.com/semi-system/rhun/issues) for feedback and bug reports. It is also
+available from the command palette.
 
 Started from a terminal, rhun goes on by itself: the prompt comes back at once, and closing the terminal leaves rhun open. `rhun --wait` stays until rhun is closed, which is what programs that wait for an editor need, such as git: `export EDITOR="rhun --wait"`, which the installer's default-editor command sets for you.
 
@@ -1948,7 +1937,7 @@ index at another place than `https://github.com` (tests use a `file://` tree or 
 ## Extensions
 
 Extensions are separate programs that rhun starts and talks to over their standard input and
-output, one text line per message ([the protocol](https://rhun.app/extensions/v1/)). They are
+output, one text line per message ([the protocol](https://github.com/rhun-editor/extension-protocol)). They are
 native binaries, written in Rust, Go, C or C++, so they start in milliseconds and need nothing
 else installed. One that crashes or hangs cannot take the editor with it, and on Linux and macOS
 the kernel holds each one to the permissions its manifest declares.
@@ -2344,7 +2333,7 @@ index's digest, then the usual Add dialog), **Installed**, **Update to 0.2.0**, 
 system** or **Needs rhun 0.19**. rhun fetches the index when Browse opens and its copy is older
 than a day, with every update check, and on **Refresh** (never at startup just for Browse); it
 keeps the copy in `$XDG_STATE_HOME/rhun/extension-index.ini` and shows it offline with its age.
-The website's [catalog](https://rhun.app/extensions/catalog/) lists the same extensions with
+The [catalog](https://github.com/rhun-editor/extensions) lists the same extensions with
 Install links that open rhun.
 
 #### Packs

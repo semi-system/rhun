@@ -48,6 +48,15 @@ jobs:
         env:
           RHUN_TEST_ARTIFACTS: build/stabilization/windows
         run: python tests/windows.py
+      # the runner is in UTC, where a time shown in UTC instead of local time would pass
+      - name: Local time east of UTC
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        shell: pwsh
+        run: |
+          $zone = (Get-TimeZone).Id
+          Set-TimeZone -Id 'SE Asia Standard Time'
+          try { build/windows/agtime_test.exe; $code = $LASTEXITCODE } finally { Set-TimeZone -Id $zone }
+          exit $code
       - name: System dark mode
         env:
           RHUN_TEST_SYSTEM_APPEARANCE: '1'
@@ -62,21 +71,6 @@ jobs:
       - name: Updater tests
         if: ${{ !cancelled() && steps.package.outcome == 'success' }}
         run: python tests/windows-update.py
-      # Hosted images have no winget; Microsoft's WinGet.Client module installs it
-      - name: winget
-        id: winget
-        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
-        shell: pwsh
-        timeout-minutes: 15
-        run: |
-          Set-PSRepository PSGallery -InstallationPolicy Trusted
-          Install-Module Microsoft.WinGet.Client -Force -Repository PSGallery -Scope AllUsers
-          Repair-WinGetPackageManager -AllUsers -Latest -Force
-          winget --version
-          winget settings --enable LocalManifestFiles
-      - name: winget package
-        if: ${{ !cancelled() && steps.winget.outcome == 'success' }}
-        run: python tests/winget-install.py
       - uses: actions/upload-artifact@v4
         with:
           name: windows-x86_64
