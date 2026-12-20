@@ -2272,8 +2272,6 @@ g_commands:
     COMMAND focus_explorer, "Focus File Explorer", cmd_focus_explorer, "ctrl+shift+e"
     COMMAND reveal_file, "Show File in System File Manager", cmd_reveal_file, ""
     COMMAND trust_folder, "Trust Folder for Git", cmd_trust_folder, ""
-    COMMAND website, "Open rhun Website", cmd_website, ""
-    COMMAND email, "Email rhun", cmd_email, ""
     COMMAND feedback, "Send Feedback or Report a Bug", cmd_feedback, ""
     COMMAND focus_agents, "Focus Agents Panel", cmd_focus_agents, ""
     COMMAND agents_font_increase, "Agents: Increase Font Size", cmd_agents_font_inc, ""

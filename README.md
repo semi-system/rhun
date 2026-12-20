@@ -2,28 +2,25 @@
 
 ![rhun](assets/social/github@2x.png)
 
-[![Join the Discord community](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/Aj4drpFbWf)
-[![Find rhun on Product Hunt](https://img.shields.io/badge/Product%20Hunt-Find%20rhun-DA552F?style=for-the-badge&logo=producthunt&logoColor=white)](https://www.producthunt.com/products/rhun)
-[![Follow updates on X](https://img.shields.io/badge/X-FOLLOW%20UPDATES-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/r13)
 
 ## Get rhun
 
 On Linux (x86-64) or macOS (Apple silicon), run:
 
 ```sh
-curl -fsSL https://github.com/vshvedov/rhun/releases/latest/download/install.sh | sh
+curl -fsSL https://github.com/semi-system/rhun/releases/latest/download/install.sh | sh
 ```
 
 Or use `wget`:
 
 ```sh
-wget -qO- https://github.com/vshvedov/rhun/releases/latest/download/install.sh | sh
+wget -qO- https://github.com/semi-system/rhun/releases/latest/download/install.sh | sh
 ```
 
 On Windows 10 (1809 or later) or Windows 11:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -Command "[Net.ServicePointManager]::SecurityProtocol = 'Tls12'; & ([scriptblock]::Create((New-Object Net.WebClient).DownloadString('https://github.com/vshvedov/rhun/releases/latest/download/install.ps1')))"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "[Net.ServicePointManager]::SecurityProtocol = 'Tls12'; & ([scriptblock]::Create((New-Object Net.WebClient).DownloadString('https://github.com/semi-system/rhun/releases/latest/download/install.ps1')))"
 ```
 
 ## Why rhun
@@ -58,12 +55,10 @@ Fast built-in terminal:
 ## Contribute
 
 `rhun` welcomes new contributors. Pull requests are open to everyone: it doesn't matter whether a bug fix or a useful addition was created manually or using AI. Every fix matters.
-Be reasonable, don't change the core functionality without starting [a discussion](https://github.com/vshvedov/rhun/discussions) first, and include a clear rationale for your PR.
+Be reasonable, don't change the core functionality without starting [a discussion](https://github.com/semi-system/rhun/discussions) first, and include a clear rationale for your PR.
 
-As `rhun` doesn't use any telemetry (and will *never* use it), we rely on users to report bugs. Encountered a crash? Something's not right? Please file a [bug report](https://github.com/vshvedov/rhun/issues) or fix it yourself and submit a PR.
+As `rhun` doesn't use any telemetry (and will *never* use it), we rely on users to report bugs. Encountered a crash? Something's not right? Please file a [bug report](https://github.com/semi-system/rhun/issues) or fix it yourself and submit a PR.
 
-A great place to start a new topic is rhun's [Product Hunt forum](https://www.producthunt.com/p/rhun) or [Discord](https://discord.gg/Aj4drpFbWf). [My X](https://x.com/r13) is the place where you can read human-written updates.
-
-[MIT license](LICENSE).
+[MIT license](LICENSE). A fork of [rhun](https://github.com/vshvedov/rhun) by Vladyslav Shvedov.
 
 Built-in font: [SIL Open Font License](assets/fonts/LICENSE-Iosevka.md).
